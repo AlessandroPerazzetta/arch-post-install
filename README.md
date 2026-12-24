@@ -41,6 +41,22 @@ curl -s https://raw.githubusercontent.com/AlessandroPerazzetta/arch-post-install
 
 `ARCH_BRANCH` still selects the branch when downloading from GitHub (default: `main`).
 
+### Test a specific branch
+
+To run the script (and download `lib/` + `modules/`) from a branch other than
+`main`, point the curl URL at the branch **and** set `ARCH_BRANCH` to the same
+branch — otherwise the script itself comes from the branch but the modules are
+still fetched from `main`:
+
+```bash
+BRANCH=fix/tarball-download
+curl -s https://raw.githubusercontent.com/AlessandroPerazzetta/arch-post-install/$BRANCH/install-packages.sh \
+  | ARCH_BRANCH=$BRANCH bash -s -- --none
+```
+
+This is useful for validating changes on a feature branch before merging them
+into `main`.
+
 ## Project Structure
 
 ```
